@@ -1,12 +1,12 @@
 ---
 nome: Missão da semana no Conecta Patos
 assinatura: Diga onde você perdeu tempo. A cidade mostra o que mudou.
-time: Visão de Rota (Patos de Minas)
+time: FILTER (Patos de Minas)
 estagio: conceito
 tema: participação
 pergunta: Como a população vira sensor e público do resultado, sem app novo?
 precisa: [ACESSO] enquete geolocalizada e exportação no app Conecta Patos (fornecedor AppCidades) · [HELP] 5 embaixadores locais (rádio, escola, igreja, motorista, vereador) · [BOUNTY] prêmios do comércio local
-contato: github.com/enioxt/hackathon-dados-publicos
+contato: github.com/enioxt/hackathon
 licenca: a definir
 cor: 8
 ---

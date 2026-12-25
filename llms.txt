@@ -1,0 +1,53 @@
+# FILTER
+
+> **Da imagem à evidência.** Nome público atual: **FILTER**. **Visão de Rota** e **FILTERS** são nomes históricos do hackathon.
+>
+> Projeto de hackathon de cidades inteligentes (Patos de Minas, MG, setembro de 2026). Direção atual: **camada auditável de observabilidade da mobilidade**. Processa temporariamente vídeo para extrair números agregados, registra proveniência/estado de validação e mede o antes e o depois de intervenções. No fluxo padrão não faz OCR de placa nem reconhecimento facial e não persiste quadros.
+
+Estado honesto: protótipo. O leitor já processou vídeos de Patos gravados pelo time e existe uma primeira conferência manual pequena (carro 4/4, moto 1/1, ônibus 1/0); isso **não** é acurácia validada do sistema. Telas de semáforo, ônibus, estacionamento e ocorrências continuam sendo simulação marcada; integrações reais não foram validadas.
+
+## Comece por aqui
+- [Apresentação](https://enioxt.github.io/hackathon/): o problema, o dado que fica onde está, como decide, perguntas
+- [README](https://github.com/enioxt/hackathon/blob/main/README.md): o que usamos, o que medimos, o que temos e o que falta
+- [Para uma IA que vai ler o repositório](https://github.com/enioxt/hackathon/blob/main/PARA-A-IA.md)
+- [Provas: cada número e o script que o recalcula](https://github.com/enioxt/hackathon/blob/main/docs/PROVAS.md)
+- [Estado medido e roteiro vivo](https://github.com/enioxt/hackathon/blob/main/docs/ESTADO-E-ROTEIRO.md)
+- [Desempenho medido (RTF 8,3x) e a proposta das duas pistas](https://github.com/enioxt/hackathon/blob/main/docs/DESEMPENHO-E-DUAS-PISTAS.md)
+- [Passagem de bastão da sessão de 21/09/2026](https://github.com/enioxt/hackathon/blob/main/docs/HANDOFF-21-09-2026.md)
+- [Mapa do repositório: o que tem em cada pasta, duplicatas, links](https://github.com/enioxt/hackathon/blob/main/docs/MAPA-DO-REPOSITORIO.md)
+- [Posicionamento canônico do FILTER](https://github.com/enioxt/hackathon/blob/main/docs/POSICIONAMENTO-FILTER.md)
+- [Quem somos, método e oferta](https://github.com/enioxt/hackathon/blob/main/docs/QUEM-SOMOS-E-COMO-TRABALHAMOS.md)
+- [Stack e radar tecnológico: Jev, regras, LLMs e classificadores](https://github.com/enioxt/hackathon/blob/main/docs/STACK-E-RADAR-TECNOLOGICO.md)
+- [Arquitetura canônica: observabilidade auditável](https://github.com/enioxt/hackathon/blob/main/docs/ARQUITETURA-OBSERVABILIDADE-AUDITAVEL.md)
+- [Modelo operacional: processamento na fonte](https://github.com/enioxt/hackathon/blob/main/docs/MODELO-OPERACIONAL-NA-FONTE.md)
+- [Licenciamento do motor de visão e opções comercializáveis](https://github.com/enioxt/hackathon/blob/main/docs/LICENCIAMENTO-MOTOR-VISAO.md)
+
+## Aplicativo (demonstração)
+- [Entrar como gestor](https://enioxt.github.io/hackathon/demo/entrar.html)
+- [Aplicativo do gestor](https://enioxt.github.io/hackathon/demo/app.html)
+- [Como a máquina conta](https://enioxt.github.io/hackathon/demo/camadas.html): caixas, confiança, identidade, trajetória, linha de contagem, votação humana
+- [Laboratório histórico de câmeras públicas (fora da navegação principal)](https://enioxt.github.io/hackathon/demo/cameras-publicas.html)
+- [Insights e recomendações](https://enioxt.github.io/hackathon/demo/insights.html)
+- [Operador: poucos botões](https://enioxt.github.io/hackathon/demo/operador.html)
+- [Aplicativo do cidadão](https://enioxt.github.io/hackathon/demo/app-cidadao.html)
+- [Participação](https://enioxt.github.io/hackathon/demo/participacao.html)
+- [Ajuda e perguntas frequentes](https://enioxt.github.io/hackathon/demo/ajuda.html)
+- [Ficha técnica](https://enioxt.github.io/hackathon/demo/ficha-tecnica.html)
+
+## Motor (código)
+- [Leitor de vídeo](https://github.com/enioxt/hackathon/tree/main/motor/leitor-video): YOLO11n + ByteTrack, contagem por cruzamento de linha
+- [Porta de entrada de dados](https://github.com/enioxt/hackathon/tree/main/motor/entrada-de-dados): valida e recusa dado pessoal
+- [Decisão tipada / Jev / regras e experimentos](https://github.com/enioxt/hackathon/tree/main/motor/decisao): benchmark medido e provider semântico substituível
+- [Servidor e telas](https://github.com/enioxt/hackathon/tree/main/painel)
+- [Como replicar](https://github.com/enioxt/hackathon/blob/main/docs/COMO-REPLICAR.md)
+
+## Dados e método
+- [Dados abertos usados](https://enioxt.github.io/hackathon/dados/)
+- [Fontes verificadas](https://github.com/enioxt/hackathon/tree/main/fontes)
+- [Base legal e privacidade](https://github.com/enioxt/hackathon/tree/main/juridico)
+- [Como pesquisamos](https://github.com/enioxt/hackathon/tree/main/tecnicas)
+- [Hub de ideias do hackathon](https://enioxt.github.io/hackathon/hub/)
+
+## Como contribuir
+- [Pedir melhoria ou relatar problema](https://github.com/enioxt/hackathon/issues/new/choose)
+- [Regras de contribuição](https://github.com/enioxt/hackathon/blob/main/CONTRIBUINDO.md)

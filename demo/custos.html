@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FILTER — dimensionar leitura sobre o que já existe</title>
+<style>
+:root{--bg:#0b1b2b;--card:#12273b;--line:#27425c;--text:#f6f8fa;--muted:#9aa5b1;--accent:#e8a33d;--ok:#2e9e6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,sans-serif}
+header{padding:26px 5vw 14px;max-width:1280px;margin:auto}header small{color:var(--muted);letter-spacing:.12em}h1{font-size:30px;line-height:1.1;margin:6px 0 9px}h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:16px 0 6px;color:var(--accent)}
+.lede{max-width:900px;color:#d9e0e7}.faixa{background:var(--accent);color:#17130a;padding:10px 5vw;font-weight:650}
+main{max-width:1280px;margin:auto;padding:20px 5vw 80px;display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px}.wide{grid-column:1/-1}
+label{display:grid;grid-template-columns:1fr 125px;gap:12px;align-items:center;margin:9px 0}label small{display:block;color:var(--muted);font-size:12px}
+input{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:right;font:inherit}
+.res{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.k{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}.k b{display:block;color:var(--accent);font-size:25px;line-height:1.2}.k small{color:var(--muted)}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}td:last-child{text-align:left}
+ul,ol{padding-left:20px;margin:8px 0}li{margin:6px 0}.tag{display:inline-block;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:750;background:var(--ok)}.warn{background:var(--accent);color:#111}
+a{color:var(--accent)}code{background:var(--bg);padding:2px 5px;border-radius:5px}.rule{border-left:3px solid var(--accent);padding-left:12px}
+</style>
+</head>
+<body>
+<header>
+<small>FILTER · DIMENSIONAMENTO PÓS-HACKATHON</small>
+<h1>Quanto custa acrescentar leitura ao que Patos já tem?</h1>
+<p class="lede">A pergunta não é mais “quanto custa montar uma central?”. Patos já capta, transmite, exibe e armazena vídeo para as finalidades atuais. O que precisamos medir é <b>quanto processamento, integração, validação e governança</b> são necessários para extrair indicadores de mobilidade sem criar outro acervo de imagens.</p>
+</header>
+<div class="faixa">REGRA DE ARQUITETURA — o vídeo fica na fonte. Por padrão, o FILTER persiste medidas e proveniência, não uma cópia do vídeo.</div>
+<main>
+
+<section class="wide">
+<h2>O ponto de partida real em Patos</h2>
+<table>
+<tr><th>O que já existe</th><th>Consequência para o produto</th></tr>
+<tr><td><b>240 câmeras em 140 pontos</b>, segundo publicação oficial de 2026</td><td>O primeiro passo é inventariar quais delas servem ao caso de mobilidade; não comprar câmeras.</td></tr>
+<tr><td>Central/estrutura de videomonitoramento já opera para segurança</td><td>Não propomos outra parede de monitores nem outro streaming para substituir o atual.</td></tr>
+<tr><td>Semáforos inteligentes estão em fase experimental em pontos da cidade</td><td>Há decisões reais de mobilidade que podem ganhar baseline e antes/depois.</td></tr>
+<tr><td>Na conversa com a equipe, o diretor apontou falta de capacidade para <b>tratar a massa de dados</b></td><td>Nosso problema é transformar vídeo existente em medida útil e auditável.</td></tr>
+</table>
+<p><a target="_blank" rel="noopener" href="https://www.patosdeminas.mg.gov.br/portal/noticias/0/3/2487/prefeitura-amplia-olho-vivo-e-leva-tecnologia-de-reconhecimento-facial-para-areas-urbanas-e-rurais-de-patos-de-minas">Fonte oficial das 240 câmeras / 140 pontos ↗</a> · <a target="_blank" rel="noopener" href="https://www.patosdeminas.mg.gov.br/portal/noticias/0/3/2533/mudanca-em-cruzamentos-da-rua-major-gote-serao-adotadas-para-aumentar-fluidez-no-transito">Semáforos inteligentes experimentais ↗</a></p>
+</section>
+
+<section>
+<h2>1 · Janela que queremos analisar</h2>
+<label><span>Pontos/câmeras selecionados<small>começar pequeno e por pergunta concreta</small></span><input id="pontos" type="number" min="1" value="3"></label>
+<label><span>Minutos por ponto em cada coleta<small>ex.: mesma hora antes/depois</small></span><input id="minutos" type="number" min="1" value="60"></label>
+<label><span>Coletas por mês<small>ex.: 8 = duas janelas por semana</small></span><input id="coletas" type="number" min="1" value="8"></label>
+<label><span>FPS analisado<small>não precisa ser igual ao FPS gravado; medir efeito na qualidade</small></span><input id="fps" type="number" min=".1" step=".1" value="5"></label>
+</section>
+
+<section>
+<h2>2 · Capacidade medida do worker</h2>
+<label><span>FPS processado por worker<small>5,42 é a média já registrada em vídeos de Patos nesta máquina; deve ser refeito no ambiente real</small></span><input id="throughput" type="number" min=".1" step=".01" value="5.42"></label>
+<label><span>Workers em paralelo<small>começar com 1; aumentar só se o SLA exigir</small></span><input id="workers" type="number" min="1" value="1"></label>
+<label><span>Horas humanas de implantação<small>inventário, integração, calibração e segurança</small></span><input id="hh" type="number" min="0" value="20"></label>
+<label><span>Valor/hora para modelagem interna (R$)<small>não é preço público; serve para conhecer custo</small></span><input id="vh" type="number" min="0" value="150"></label>
+</section>
+
+<div class="res" id="res"></div>
+
+<section class="wide">
+<h2>Como ler o resultado</h2>
+<p class="rule"><b>Não precisamos chegar a RTF ≤ 1.</b> Se uma hora de vídeo levar duas horas para processar, isso ainda pode atender perfeitamente um relatório diário, uma medição semanal ou um estudo antes/depois. Tempo real só vira requisito quando uma decisão concreta exigir.</p>
+<table>
+<tr><th>Métrica</th><th>Uso</th></tr>
+<tr><td><b>Horas de vídeo/mês</b></td><td>volume bruto que já existe na fonte e que escolhemos analisar.</td></tr>
+<tr><td><b>Frames analisados</b></td><td>carga real do detector; mudar FPS altera custo e pode alterar qualidade.</td></tr>
+<tr><td><b>Horas de processamento</b></td><td>quanto tempo computacional a agenda escolhida exige.</td></tr>
+<tr><td><b>RTF</b></td><td>tempo de processamento ÷ duração do vídeo. É a métrica central para dimensionar hardware/SLA.</td></tr>
+<tr><td><b>Cópia permanente de vídeo</b></td><td><b>0 GB por arquitetura padrão.</b> Se houver exceção, ela precisa de justificativa e política própria.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>3 · Primeiro inventário técnico</h2>
+<ol>
+<li>Qual VMS/NVR/DVR armazena cada grupo de câmeras?</li>
+<li>Qual é a retenção real por grupo?</li>
+<li>Há playback, RTSP, ONVIF, SDK, API ou exportação?</li>
+<li>Qual resolução, FPS e codec?</li>
+<li>Podemos rodar um worker na mesma rede/central?</li>
+<li>Existe CPU/GPU disponível sem afetar a operação?</li>
+<li>Como autenticar o worker sem ampliar a superfície da rede de câmeras?</li>
+<li>Quem autoriza a análise e quem acessa os resultados?</li>
+</ol>
+</section>
+
+<section>
+<h2>4 · Câmera com pouca retenção</h2>
+<p>Ela pode ser uma ótima candidata inicial. A resposta não precisa ser “vamos guardar o vídeo em outro lugar”. Pode ser:</p>
+<ul>
+<li>agendar a janela antes da sobrescrita;</li>
+<li>processar na própria central/rede;</li>
+<li>persistir apenas as medidas, modelo, parâmetros e proveniência;</li>
+<li>se necessário, guardar apenas evidência excepcional sob regra explícita.</li>
+</ul>
+</section>
+
+<section>
+<h2>5 · Custos que entram</h2>
+<ul>
+<li>inventário e integração;</li>
+<li>calibração/ground truth;</li>
+<li>capacidade computacional, <b>somente se a existente não bastar</b>;</li>
+<li>licença do backend de visão, se aplicável;</li>
+<li>segurança, credenciais e auditoria;</li>
+<li>governança/LGPD;</li>
+<li>suporte, monitoramento e revalidação;</li>
+<li>análise humana/relatório quando contratados.</li>
+</ul>
+</section>
+
+<section>
+<h2>6 · Custos que não presumimos</h2>
+<ul>
+<li>câmera nova;</li>
+<li>novo CCO;</li>
+<li>novo streaming paralelo;</li>
+<li>segundo armazenamento permanente de vídeo;</li>
+<li>operação 24×7 de segurança pública;</li>
+<li>substituição do VMS existente.</li>
+</ul>
+<p>Se algum deles se mostrar necessário no inventário, vira uma decisão explícita — não uma premissa escondida.</p>
+</section>
+
+<section class="wide">
+<h2>Modelo econômico que faz sentido agora</h2>
+<table>
+<tr><th>Fase</th><th>O que entregamos</th><th>O que mede o custo</th></tr>
+<tr><td><b>Diagnóstico técnico</b></td><td>inventário de uma fonte/central + benchmark de uma janela + mapa de barreiras</td><td>horas técnicas + processamento medido</td></tr>
+<tr><td><b>Piloto de evidência</b></td><td>poucos pontos, baseline, validação humana e uma pergunta concreta de mobilidade</td><td>integração + RTF/volume + calibração + governança</td></tr>
+<tr><td><b>Operação</b></td><td>processamento recorrente e relatório/indicadores conforme SLA</td><td>volume real + recursos + suporte + licença + análise humana</td></tr>
+</table>
+<p><b>Preço por câmera pode existir comercialmente depois.</b> Mas primeiro precisamos descobrir quanto aquela câmera realmente custa para integrar, processar e validar. A unidade econômica nasce do ambiente; não o contrário.</p>
+</section>
+
+<section class="wide">
+<h2>Critério de sucesso do próximo teste</h2>
+<p class="rule">“Este vídeo já existia nesta infraestrutura. Sem criar outro armazenamento e sem criar outro streaming, processamos <b>X minutos</b> em <b>Y minutos</b>, usando <b>Z recursos</b>, com erro medido <b>E</b>, e geramos estas medidas auditáveis.”</p>
+<p>Quando conseguimos preencher X, Y, Z e E com um ponto real de Patos, temos a primeira base confiável para engenharia e preço.</p>
+</section>
+
+</main>
+<script>
+const n=id=>Math.max(0,Number(document.getElementById(id).value)||0);
+const br=v=>new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2}).format(v);
+const money=v=>'R$ '+new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0}).format(v);
+function calc(){
+  const pontos=n('pontos'), minutos=n('minutos'), coletas=n('coletas'), fps=n('fps');
+  const throughput=Math.max(.01,n('throughput')), workers=Math.max(1,n('workers'));
+  const videoH=pontos*minutos*coletas/60;
+  const frames=videoH*3600*fps;
+  const procH=frames/(throughput*3600*workers);
+  const rtf=videoH?procH/videoH:0;
+  const porHora=60*rtf;
+  const setup=n('hh')*n('vh');
+  const cards=[
+    ['Vídeo escolhido / mês',br(videoH)+' h','não é vídeo novo: é janela do acervo/stream existente'],
+    ['Frames analisados',Math.round(frames).toLocaleString('pt-BR'),fps+' frame(s)/s analisados'],
+    ['Processamento necessário',br(procH)+' h','com '+workers+' worker(s) no throughput informado'],
+    ['RTF',br(rtf)+'×',br(porHora)+' min de processamento para cada 60 min de vídeo'],
+    ['Armazenamento de cópia de vídeo','0 GB','arquitetura padrão: dado bruto permanece na fonte'],
+    ['Custo humano de implantação',money(setup),n('hh')+' h × '+money(n('vh'))+'; modelagem interna, não preço final']
+  ];
+  document.getElementById('res').innerHTML=cards.map(c=>'<div class="k"><small>'+c[0]+'</small><b>'+c[1]+'</b><small>'+c[2]+'</small></div>').join('');
+}
+document.querySelectorAll('input').forEach(x=>x.addEventListener('input',calc));calc();
+</script>
+</body></html>

@@ -30,7 +30,7 @@ Campos default (`value=` no HTML), linhas 102-108 de `simulador.html`:
 
 `devVH` (valor-hora) = R$150 default, com nota no próprio input: "faixa defensável da pesquisa:
 R$ 120 a 185/h" (linha 102). 1.760 × 150 = **R$ 264.000** — bate exatamente com a estimativa a testar.
-{claim:"1760h total = soma dos 6 campos do simulador", evidence_url:"file:///home/enio/.egos/hackathon/cco/simulador.html#L102-L108", trecho:"value=\"480\"...value=\"320\"...value=\"400\"...value=\"240\"...value=\"200\"...value=\"120\""} — REAL, li o arquivo.
+{claim:"1760h total = soma dos 6 campos do simulador", evidence_url:"simulador.html#L102-L108 (arquivo local do time)", trecho:"value=\"480\"...value=\"320\"...value=\"400\"...value=\"240\"...value=\"200\"...value=\"120\""} — REAL, li o arquivo.
 
 Escopo de cada módulo (para julgar se a hora é plausível), de `cco/arquitetura.html` e
 `3-equipe/REGRAS-E-ACEITE-MVP.md` — ver §5 abaixo onde cruzo com achados externos.
@@ -212,8 +212,8 @@ direta e específica confirmando o centro exato.
 
 ## 11. Tuplas de evidência
 
-- {claim:"1.760h total = soma dos 6 campos padrão do simulador (480+320+400+240+200+120)", evidence_url:"file:///home/enio/.egos/hackathon/cco/simulador.html#L102-L108", trecho:"value=\"480\"...value=\"320\"...value=\"400\"...value=\"240\"...value=\"200\"...value=\"120\""}
-- {claim:"a faixa R$120-185/h do simulador veio de hora técnica de engenharia DNIT/SINAPI (2017) + estimativa própria não publicada sobre salário DER-ES 2026", evidence_url:"file:///home/enio/.egos/hackathon/3-equipe/pesquisa/precificacao-pesquisa.md#L73-L79", trecho:"faixa **R$ 120-185/hora** (carregada)"}
+- {claim:"1.760h total = soma dos 6 campos padrão do simulador (480+320+400+240+200+120)", evidence_url:"simulador.html#L102-L108 (arquivo local do time)", trecho:"value=\"480\"...value=\"320\"...value=\"400\"...value=\"240\"...value=\"200\"...value=\"120\""}
+- {claim:"a faixa R$120-185/h do simulador veio de hora técnica de engenharia DNIT/SINAPI (2017) + estimativa própria não publicada sobre salário DER-ES 2026", evidence_url:"precificacao-pesquisa.md#L73-L79 (arquivo local do time)", trecho:"faixa **R$ 120-185/hora** (carregada)"}
 - {claim:"hora técnica DNIT com encargos 84,04% = R$120,62/h, referência 2017", evidence_url:"https://zenite.blog.br/tcu-confira-decisao-sobre-a-utilizacao-do-sinapi-como-referencial-de-precos/", trecho:"hora técnica com encargos sociais (84,04%) e jornada de 176h/mês"}
 - {claim:"salário-base Engenheiro Auxiliar DER-ES jan/2026 = R$11.659,91/mês", evidence_url:"https://der.es.gov.br/Media/der/Documentos/Tabela%20Referencial%20de%20Pre%C3%A7o/Referencial%20de%20Rodovias/2026/17_Nota%20de%20Uso%20do%20Referencial%20Consultoria%20JAN-26.pdf", trecho:"Engenheiro Auxiliar = R$ 11.659,91/mês"}
 - {claim:"ata de registro de preços cota Elicitação/Dev/Manutenção por Ponto de Função a R$427,39, Operação Assistida a R$54,00/hora", evidence_url:"https://lawinsider.com/pt/contracts/7M56X5JS9vI", trecho:"Sudoeste Informática ... R$ 427,39 por Ponto de Função ... Treinamento cotado por Hora"}

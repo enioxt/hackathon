@@ -1,4 +1,4 @@
-> O EGOS público mora em [github.com/enioxt/cinco](https://github.com/enioxt/cinco). Este repositório guarda o FILTER.
+> [Conheça o Cinco](https://cinco.ia.br/) e consulte o [índice de projetos do EGOS](https://github.com/enioxt/enioxt). Este repositório guarda o FILTER.
 
 # FILTER
 ### Hackathon Cidades Inteligentes · Patos de Minas (MG) · 18 a 20/09/2026
